@@ -1,0 +1,11 @@
+name: agentleak
+description: Revisa si tus secretos están expuestos a los agentes de IA de código
+branding: {icon: shield, color: red}
+inputs:
+  ruta: {description: Carpeta a revisar, default: "."}
+  falla-en: {description: "Nivel que hace fallar: alto, medio o nunca", default: alto}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python3 "${{ github.action_path }}/agentleak.py" "${{ inputs.ruta }}" --falla-en "${{ inputs.falla-en }}"
