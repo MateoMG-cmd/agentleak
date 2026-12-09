@@ -1,0 +1,7 @@
+- id: agentleak
+  name: agentleak
+  description: Bloquea el commit si hay secretos a la vista de los agentes de IA
+  entry: agentleak
+  language: python
+  pass_filenames: false
+  always_run: true
